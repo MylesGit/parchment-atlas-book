@@ -44,5 +44,6 @@ compile-time stand-ins for the two Parchment Atlas classes this mod uses.
 
 ## License
 
-Code: GPL-3.0-or-later. The Atlas texture is from [Map Atlases](https://github.com/Pepperoni-Jabroni/MapAtlases) by
-Pepperoni-Jabroni (GPL-3.0). See `CREDITS.md`.
+Code: LGPL-3.0-or-later. The Atlas texture is from [Map Atlases](https://github.com/Pepperoni-Jabroni/MapAtlases) by
+Pepperoni-Jabroni (GPL-3.0). License texts in [LICENSE](LICENSE) and [COPYING](COPYING) (the GNU GPL, which the LGPL
+builds on, and the texture's license). See `CREDITS.md`.
