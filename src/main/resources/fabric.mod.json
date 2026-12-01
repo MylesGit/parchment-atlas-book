@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "parchment_atlas_book",
+	"version": "${version}",
+	"name": "Parchment Atlas Book",
+	"description": "Adds an Atlas item that you have to carry to open Parchment Atlas's map. Right-click it to open the map.",
+	"authors": [
+		"MylesGit"
+	],
+	"contributors": [
+		"Pepperoni-Jabroni (Atlas texture, from Map Atlases)"
+	],
+	"license": "GPL-3.0-or-later",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.mylesgit.parchmentatlasbook.ParchmentAtlasBook"
+		],
+		"client": [
+			"io.github.mylesgit.parchmentatlasbook.client.ParchmentAtlasBookClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"parchment_atlas": "*"
+	}
+}

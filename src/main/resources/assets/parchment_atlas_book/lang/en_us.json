@@ -1,0 +1,6 @@
+{
+  "item.parchment_atlas_book.atlas": "Atlas",
+  "item.parchment_atlas_book.atlas.tooltip": "Carry it to read your map. Right-click to open.",
+  "message.parchment_atlas_book.need_atlas": "You need an Atlas to read your map",
+  "message.parchment_atlas_book.lost_atlas": "You're no longer carrying an Atlas"
+}

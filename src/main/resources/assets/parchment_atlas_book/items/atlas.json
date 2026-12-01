@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "parchment_atlas_book:item/atlas"
+  }
+}

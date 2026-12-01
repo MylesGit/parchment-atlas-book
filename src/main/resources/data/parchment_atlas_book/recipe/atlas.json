@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:map",
+    "minecraft:compass"
+  ],
+  "result": {
+    "id": "parchment_atlas_book:atlas"
+  }
+}

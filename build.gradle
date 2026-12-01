@@ -1,0 +1,70 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// One source tree, one jar per Minecraft version: `./gradlew build` builds for the version in gradle.properties,
+// `./gradlew build -Pmc=26.3` for another. Each version's Minecraft and Fabric API numbers are in versions/<mc>.properties.
+def mcTarget = providers.gradleProperty("mc").get()
+def versionFile = file("versions/${mcTarget}.properties")
+if (!versionFile.exists()) throw new GradleException("No versions/${mcTarget}.properties: supported versions are " + file("versions").list().collect { it - ".properties" }.sort())
+def mcVersions = new Properties()
+versionFile.withInputStream { mcVersions.load(it) }
+
+version = "${project.mod_version}+${mcTarget}"
+
+base {
+	archivesName = project.archives_base_name
+}
+
+// Everything lives in the single "main" source set, compiled against the merged (client + server) Minecraft jar.
+// Client-only code is kept in the .client package and is only ever loaded from the client entrypoint.
+// 26.x is unobfuscated (Mojang names at runtime), so there is no mappings line and no remap step.
+
+// Parchment Atlas support without a build dependency on it: src/parchmentAtlasApi holds compile-time stand-ins for
+// the two Parchment Atlas classes this mod touches (ParchmentAtlas.openKey and AtlasScreen). They are visible to the
+// main code at compile time only and never packaged; at runtime the real Parchment Atlas provides them.
+sourceSets {
+	parchmentAtlasApi {
+		compileClasspath += configurations.compileClasspath
+	}
+	main {
+		compileClasspath += sourceSets.parchmentAtlasApi.output
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${mcVersions.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${mcVersions.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	def minecraftVersion = mcVersions.minecraft_version
+	inputs.property "version", version
+	inputs.property "minecraftVersion", minecraftVersion
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version, "minecraft_version": minecraftVersion
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+	from("CREDITS.md")
+}
