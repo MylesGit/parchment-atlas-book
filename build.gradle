@@ -1,5 +1,6 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'com.modrinth.minotaur' version '2.+'
 }
 
 // One source tree, one jar per Minecraft version: `./gradlew build` builds for the version in gradle.properties,
@@ -67,4 +68,36 @@ jar {
 		rename { "${it}_$projectName" }
 	}
 	from("CREDITS.md")
+}
+
+// Uploading to Modrinth: `./gradlew modrinth -Pmc=<version>` with the MODRINTH_TOKEN environment variable set (a
+// personal access token with the CREATE_VERSION scope, which Minotaur reads from there) and modrinth_project_id set in
+// gradle.properties. The publish workflow runs this for every Minecraft version when a version tag is pushed.
+// -Pmodrinth_dry_run=true checks everything without uploading.
+def modVersion = project.mod_version
+def changelogFile = file("CHANGELOG.md")
+def changelogSection = {
+	def lines = changelogFile.readLines()
+	int start = lines.findIndexOf { it.trim() == "## ${modVersion}" }
+	if (start < 0) throw new GradleException("CHANGELOG.md has no \"## ${modVersion}\" section")
+	int end = lines.findIndexOf(start + 1) { it.startsWith("## ") }
+	def section = lines.subList(start + 1, end < 0 ? lines.size() : end).join("\n").trim()
+	if (section.isEmpty()) throw new GradleException("CHANGELOG.md's \"## ${modVersion}\" section is empty")
+	return section
+}
+modrinth {
+	projectId = providers.gradleProperty("modrinth_project_id").getOrElse("")
+	versionNumber = "${project.version}"
+	versionName = "${modVersion} for Fabric ${mcVersions.minecraft_version}"
+	versionType = modVersion.contains("alpha") ? "alpha" : modVersion.contains("beta") || modVersion.contains("rc") ? "beta" : "release"
+	uploadFile = tasks.jar
+	gameVersions = [mcVersions.minecraft_version]
+	loaders = ["fabric"]
+	changelog = providers.provider { changelogSection() }
+	debugMode = providers.gradleProperty("modrinth_dry_run").map { it.toBoolean() }.getOrElse(false)
+	dependencies {
+		required.project "fabric-api"
+		// Parchment Atlas (TK2k2OEd): without it the Atlas has no map to open.
+		optional.project "TK2k2OEd"
+	}
 }
