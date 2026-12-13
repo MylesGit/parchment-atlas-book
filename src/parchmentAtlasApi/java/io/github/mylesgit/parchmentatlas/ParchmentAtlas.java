@@ -8,4 +8,5 @@ import net.minecraft.client.KeyMapping;
  */
 public class ParchmentAtlas {
 	public static KeyMapping openKey;
+	public static KeyMapping minimapKey, minimapZoomInKey, minimapZoomOutKey;
 }
