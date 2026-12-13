@@ -27,6 +27,12 @@ The build needs JDK 25 and network access to the Fabric maven. If you can't run 
 compile check to CI on the pull request. Never report a build as passing when it didn't run. The gate itself can
 only be checked in game.
 
+GitHub Actions (`.github/workflows/build.yml`) builds both versions on each pull request and push to `main`, checks
+each jar's contents (including that no Parchment Atlas stand-in classes were packaged) and attaches the jars to the
+run. **Boot test** (`boot.yml`, run by hand from the Actions tab) starts the real client with the latest Parchment
+Atlas release, and a dedicated server, for each version: worth running before a release or after Parchment Atlas or
+Minecraft updates.
+
 ## Rules that are easy to break
 
 - **No mixins into Parchment Atlas.** The gate works through Parchment Atlas's public fields and Fabric API: it
@@ -78,3 +84,8 @@ major for something that breaks (a dropped Minecraft version, a config that stop
 1. Rename **Unreleased** in `CHANGELOG.md` to the new version (`## 1.1.0`) and start a fresh, empty **Unreleased** above it.
 2. Set `mod_version` in `gradle.properties` to the same version, and merge that to `main`.
 3. Publish a GitHub release with a new tag `v` + the version (`v1.1.0`), targeting `main`.
+
+Creating the tag starts `.github/workflows/publish.yml`: it builds both versions, uploads them to Modrinth and
+CurseForge (each skipped while its project id in `gradle.properties` is empty) with that version's changelog section,
+and attaches the jars to the GitHub release. It stops if the tag doesn't match `mod_version`, or if `CHANGELOG.md`
+has no section for the version.

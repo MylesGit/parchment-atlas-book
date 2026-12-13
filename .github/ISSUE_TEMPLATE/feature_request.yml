@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest an idea or improvement.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome! A few things about what Parchment Atlas Book is (and isn't) help keep requests on track:
+
+        - It only decides **when you can use Parchment Atlas's map**. Ideas for the map itself (markers, drawing, the minimap's look) belong in [Parchment Atlas](https://github.com/MylesGit/parchment-atlas/issues/new/choose).
+        - It's for **Fabric** on **current Minecraft versions**. Requests for other loaders or older versions will be closed.
+        - Please don't ask for release dates ("ETA?"). Features ship when they're ready.
+  - type: checkboxes
+    id: etiquette
+    attributes:
+      label: Before you suggest
+      options:
+        - label: I searched the [existing issues](https://github.com/MylesGit/parchment-atlas-book/issues?q=is%3Aissue) (open and closed) and this hasn't been suggested yet.
+          required: true
+        - label: This is one idea. (Please open separate issues for separate ideas.)
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would this help with?
+      description: Describe the situation in your game where you wanted this. The "why" matters more than the exact solution.
+      placeholder: On my server, players share one Atlas between them, and...
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How do you imagine it working?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you tried instead?
+      description: Other mods, data packs, config options or workarounds you've used for this.

@@ -1,9 +1,10 @@
-# Builds the mod for every supported Minecraft version on each push and pull request.
-# The built jars are attached to the run.
+# Builds the mod for every supported Minecraft version on each pull request and each push to main. Pushes to other
+# branches aren't built on their own: their pull request builds them. The built jars are attached to the run.
 name: Build
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -23,6 +24,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Build
         run: ./gradlew build -Pmc=${{ matrix.mc }}
+      - name: Check the jar
+        run: |
+          jar=$(ls build/libs/*.jar | grep -v -- '-sources\.jar$')
+          echo "$jar"
+          unzip -l "$jar" > contents.txt
+          for need in fabric.mod.json assets/parchment_atlas_book/lang/en_us.json assets/parchment_atlas_book/textures/item/atlas.png \
+              assets/parchment_atlas_book/items/atlas.json data/parchment_atlas_book/recipe/atlas.json \
+              io/github/mylesgit/parchmentatlasbook/ParchmentAtlasBook.class io/github/mylesgit/parchmentatlasbook/client/AtlasGate.class \
+              LICENSE_parchment-atlas-book COPYING_parchment-atlas-book CREDITS.md; do
+            grep -q " $need" contents.txt || { echo "::error::$jar is missing $need"; exit 1; }
+          done
+          # The compile-time stand-ins for Parchment Atlas's classes must never ship: they would replace the real ones.
+          if grep -q " io/github/mylesgit/parchmentatlas/" contents.txt; then echo "::error::$jar contains Parchment Atlas stand-in classes"; exit 1; fi
+          if unzip -p "$jar" fabric.mod.json | grep -q '\${'; then echo "::error::fabric.mod.json still has unfilled \${...} values"; exit 1; fi
+          unzip -p "$jar" fabric.mod.json | grep -E '"version"|"minecraft"'
       - name: Upload the jar
         uses: actions/upload-artifact@v7
         with:
