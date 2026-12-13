@@ -42,6 +42,12 @@ Any item in the `parchment_atlas_book:atlases` item tag counts as an Atlas.
 Needs JDK 25. The jar ends up in `build/libs/`. Parchment Atlas isn't needed to build: `src/parchmentAtlasApi` holds
 compile-time stand-ins for the two Parchment Atlas classes this mod uses.
 
+## Contributing
+
+Changes go in through pull requests, using the template in `.github/pull_request_template.md`. Anything players will
+notice gets a line under **Unreleased** in `CHANGELOG.md`. [AGENTS.md](AGENTS.md) has the rules for coding agents,
+including that agent-written commits and pull requests say so.
+
 ## License
 
 Code: LGPL-3.0-or-later. The Atlas texture is from [Map Atlases](https://github.com/Pepperoni-Jabroni/MapAtlases) by
