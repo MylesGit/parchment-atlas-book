@@ -23,6 +23,8 @@ public final class BookConfig {
 	public Requirement requirement = Requirement.INVENTORY;
 	/** Close the map if you stop carrying an Atlas while it's open (dropped, stored in a chest, lost on death). */
 	public boolean closeMapWhenLost = true;
+	/** Hide Parchment Atlas's minimap while you aren't carrying an Atlas. */
+	public boolean hideMinimapWithoutAtlas = true;
 	/** Spectators have no inventory, so let them open the map without an Atlas. */
 	public boolean spectatorsBypass = true;
 

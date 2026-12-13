@@ -8,6 +8,8 @@ becomes a real goal.
 - **Open the map:** press Parchment Atlas's key (default `M`) while carrying an Atlas, or right-click the Atlas.
 - **No Atlas:** the key does nothing except show "You need an Atlas to read your map". If you stop carrying one with
   the map open (dropping it, putting it in a chest), the map closes.
+- **The minimap too:** Parchment Atlas's minimap only shows while you carry an Atlas (in your hand, with
+  `"HAND"`), and its show/hide and zoom keys wait until you have one.
 - **Your map data is untouched.** Parchment Atlas still maps every chunk you visit; the Atlas only controls whether you
   can look at it.
 
@@ -26,6 +28,7 @@ On a server that doesn't have this mod there's no way to get an Atlas, so the ma
 |---|---|---|
 | `requirement` | `"INVENTORY"` | `"INVENTORY"`: an Atlas anywhere in your inventory. `"HAND"`: it has to be in your main hand or offhand. |
 | `closeMapWhenLost` | `true` | Close the map if you stop carrying an Atlas while it's open. |
+| `hideMinimapWithoutAtlas` | `true` | Hide the minimap while you aren't carrying an Atlas. |
 | `spectatorsBypass` | `true` | Spectators (who have no inventory) can open the map without one. |
 
 ## For pack makers

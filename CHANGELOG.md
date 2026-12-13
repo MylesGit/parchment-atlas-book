@@ -6,6 +6,8 @@ section becomes the next version when it's released (see *Releasing* in AGENTS.m
 
 ## Unreleased
 
+- Parchment Atlas's minimap only shows while you carry an Atlas (in your hand, with `"HAND"`). Without one, its Show/Hide Minimap key says you need an Atlas, and its zoom keys do nothing. Turn this off with the new `hideMinimapWithoutAtlas` option.
+
 ## 1.0.0
 
 - An Atlas item (Book + Map + Compass) that you have to carry to open Parchment Atlas's map. Right-click it to open the map.
